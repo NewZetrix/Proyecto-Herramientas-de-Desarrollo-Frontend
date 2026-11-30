@@ -1,7 +1,10 @@
 import insforge from "./insforgeClient";
 
-const INSFORGE_URL = import.meta.env.VITE_INSFORGE_URL;
-const API_KEY = import.meta.env.VITE_INSFORGE_API_KEY;
+const INSFORGE_URL =
+  import.meta.env.VITE_INSFORGE_API_URL ||
+  import.meta.env.VITE_INSFORGE_URL;
+// La clave de administrador nunca debe viajar en el bundle público.
+const API_KEY = import.meta.env.VITE_INSFORGE_ADMIN_KEY;
 
 const adminHeaders = {
   apikey: API_KEY,
