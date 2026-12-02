@@ -11,11 +11,10 @@ const USERS_FUNCTION = `${INSFORGE_URL}/functions/admin-users`;
 const adminHeaders = async () => {
   let token = null;
   try {
-    token = await insforge.auth.getValidAccessToken?.();
+    token = await insforge.getHttpClient().getValidAccessToken();
   } catch {
     // sesión expirada o inválida
   }
-  if (!token) token = insforge.auth.getAccessToken?.() || null;
   return token
     ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
     : { "Content-Type": "application/json" };
@@ -46,7 +45,7 @@ export const obtenerEstadisticas = async () => {
   return {
     totalProductos: productos.count ?? 0,
     totalPedidos: orders.length,
-    totalUsuarios: usuariosRes.pagination.total ?? 0,
+    totalUsuarios: usuariosRes.pagination?.total ?? 0,
     totalIngresos,
     pedidosPendientes,
     productosBajoStock: productosBajoStock.data || [],
