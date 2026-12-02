@@ -1,19 +1,38 @@
 import insforge from "./insforgeClient";
 
-const INSFORGE_URL = import.meta.env.VITE_INSFORGE_URL;
-const API_KEY = import.meta.env.VITE_INSFORGE_API_KEY;
+const INSFORGE_URL =
+  import.meta.env.VITE_INSFORGE_API_URL ||
+  import.meta.env.VITE_INSFORGE_URL;
 
-const adminHeaders = {
-  apikey: API_KEY,
-  Authorization: `Bearer ${API_KEY}`,
-  "Content-Type": "application/json",
+// El panel de usuarios pasa por una edge function que valida el rol de admin
+// en el servidor. La API key administrativa nunca se incluye en el bundle.
+const USERS_FUNCTION = `${INSFORGE_URL}/functions/admin-users`;
+
+const adminHeaders = async () => {
+  let token = null;
+  try {
+    token = await insforge.auth.getValidAccessToken?.();
+  } catch {
+    // sesión expirada o inválida
+  }
+  if (!token) token = insforge.auth.getAccessToken?.() || null;
+  return token
+    ? { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }
+    : { "Content-Type": "application/json" };
+};
+
+const contarUsuarios = async () => {
+  const res = await fetch(`${USERS_FUNCTION}?action=list&limit=1`, {
+    headers: await adminHeaders(),
+  });
+  return res.json();
 }; 
 
 export const obtenerEstadisticas = async () => {
   const [productos, pedidos, usuariosRes, productosBajoStock] = await Promise.all([
     insforge.database.from("products").select("id", { count: "exact", head: true }),
     insforge.database.from("orders").select("id, estado, total, fecha, created_at"),
-    fetch(`${INSFORGE_URL}/api/auth/users?limit=1`, { headers: adminHeaders }).then((r) => r.json()),
+    contarUsuarios(),
     insforge.database.from("products").select("id, nombre, stock").lte("stock", 5).order("stock"),
   ]);
 
@@ -39,8 +58,8 @@ export const listarUsuarios = async (search = "", offset = 0, limit = 50) => {
   const params = new URLSearchParams({ offset: String(offset), limit: String(limit) });
   if (search) params.set("search", search);
 
-  const res = await fetch(`${INSFORGE_URL}/api/auth/users?${params}`, {
-    headers: adminHeaders,
+  const res = await fetch(`${USERS_FUNCTION}?action=list&${params}`, {
+    headers: await adminHeaders(),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -51,8 +70,8 @@ export const listarUsuarios = async (search = "", offset = 0, limit = 50) => {
 };
 
 export const obtenerUsuario = async (id) => {
-  const res = await fetch(`${INSFORGE_URL}/api/auth/users/${id}`, {
-    headers: adminHeaders,
+  const res = await fetch(`${USERS_FUNCTION}?action=get&id=${encodeURIComponent(id)}`, {
+    headers: await adminHeaders(),
   });
   if (!res.ok) return null;
   const data = await res.json();
@@ -108,7 +127,7 @@ export const obtenerAnaliticas = async () => {
       .from("products")
       .select("id, nombre, precio, categoria_id, categories(nombre)"),
     insforge.database.from("categories").select("id, nombre"),
-    fetch(`${INSFORGE_URL}/api/auth/users?limit=1`, { headers: adminHeaders }).then((r) => r.json()),
+    contarUsuarios(),
   ]);
 
   if (pedidosRes.error) throw pedidosRes.error;
@@ -123,9 +142,9 @@ export const obtenerAnaliticas = async () => {
 };
 
 export const eliminarUsuarios = async (userIds) => {
-  const res = await fetch(`${INSFORGE_URL}/api/auth/users`, {
-    method: "DELETE",
-    headers: adminHeaders,
+  const res = await fetch(`${USERS_FUNCTION}?action=delete`, {
+    method: "POST",
+    headers: await adminHeaders(),
     body: JSON.stringify({ userIds }),
   });
   if (!res.ok) {
