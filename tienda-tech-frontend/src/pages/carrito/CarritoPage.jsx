@@ -9,6 +9,7 @@ import {
   vaciarCarrito,
 } from "../../services/carritoService";
 import { obtenerProducto } from "../../services/productosService";
+import { getImageUrl, onImageError } from "../../services/productosService";
 
 export default function CarritoPage() {
   const [itemsConProducto, setItemsConProducto] = useState([]);
@@ -88,7 +89,7 @@ export default function CarritoPage() {
             <div key={id} className="card flex flex-wrap items-center gap-4 p-4">
               <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-[10px] text-brand-300" onClick={() => navigate(`/producto/${producto.id}`)}>
                 {imagenUrl ? (
-            <img src={imagenUrl} alt={producto.nombre} className="h-full w-full object-contain" />
+            <img src={imagenUrl} alt={producto.nombre} onError={onImageError} className="h-full w-full object-contain" />
           ) : (
             <span className="text-sm text-brand-300">Imagen del producto</span>
           )}

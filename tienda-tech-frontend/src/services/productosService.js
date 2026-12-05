@@ -2,9 +2,22 @@ import insforge from "./insforgeClient";
 
 const BUCKET = "product-images";
 
+// Imagen que se muestra cuando un producto no tiene imagen (o falla al cargar).
+// Archivo ubicado en /public/placeholder-producto.svg
+export const PLACEHOLDER_IMAGE = "/placeholder-producto.svg";
+
 export const getImageUrl = (path) => {
+  if (!path) return PLACEHOLDER_IMAGE;
   const data = insforge.storage.from(BUCKET).getPublicUrl(path);
-  return data.data.publicUrl;
+  return data.data?.publicUrl || PLACEHOLDER_IMAGE;
+};
+
+// Para usar en <img onError={onImageError} />: si la URL existe pero la
+// imagen no carga (404, archivo borrado), se cambia por el placeholder.
+export const onImageError = (e) => {
+  const img = e.currentTarget;
+  if (img.src.endsWith(PLACEHOLDER_IMAGE)) return; // evita bucle infinito
+  img.src = PLACEHOLDER_IMAGE;
 };
 
 export const listarProductos = async () => {

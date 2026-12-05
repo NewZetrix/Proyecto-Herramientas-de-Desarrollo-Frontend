@@ -4,6 +4,7 @@ import { listarPedidos, listarPedidosDeUsuario } from "../../services/pedidosSer
 
 const ESTADO_COLORS = {
   pendiente: "bg-amber-50 text-amber-700",
+  pagado: "bg-sky-50 text-sky-700",
   en_transito: "bg-blue-50 text-blue-700",
   entregado: "bg-green-50 text-green-700",
   cancelado: "bg-red-50 text-red-700",
@@ -11,6 +12,7 @@ const ESTADO_COLORS = {
 
 const ESTADO_LABELS = {
   pendiente: "Pendiente",
+  pagado: "Pagado",
   en_transito: "En tránsito",
   entregado: "Entregado",
   cancelado: "Cancelado",

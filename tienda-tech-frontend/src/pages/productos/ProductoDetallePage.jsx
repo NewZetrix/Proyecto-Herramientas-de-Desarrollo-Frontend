@@ -3,6 +3,7 @@ import { Link, useParams, useNavigate } from "react-router-dom";
 import { obtenerProducto, getImageUrl } from "../../services/productosService";
 import { listarCategorias } from "../../services/categoriasService";
 import { agregarAlCarrito,  obtenerCarritobyidproducto} from "../../services/carritoService";
+import { getImageUrl, onImageError } from "../../services/productosService";
 
 export default function ProductoDetallePage() {
   const navigate = useNavigate();
@@ -74,7 +75,7 @@ export default function ProductoDetallePage() {
       <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="card flex aspect-square items-center justify-center bg-brand-50">
           {imagenUrl ? (
-            <img src={imagenUrl} alt={producto.nombre} className="h-full w-full object-contain p-6" />
+            <img src={imagenUrl} alt={producto.nombre} onError={onImageError} className="h-full w-full object-contain p-6" />
           ) : (
             <span className="text-sm text-brand-300">Imagen del producto</span>
           )}
