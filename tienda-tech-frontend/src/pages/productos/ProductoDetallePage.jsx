@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useParams, useNavigate } from "react-router-dom";
-import { obtenerProducto, getImageUrl } from "../../services/productosService";
+import { obtenerProducto, getImageUrl, onImageError } from "../../services/productosService";
 import { listarCategorias } from "../../services/categoriasService";
 import { agregarAlCarrito,  obtenerCarritobyidproducto} from "../../services/carritoService";
-import { getImageUrl, onImageError } from "../../services/productosService";
+
 
 export default function ProductoDetallePage() {
   const navigate = useNavigate();

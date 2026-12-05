@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { agregarAlCarrito } from "../../services/carritoService";
-import { getImageUrl } from "../../services/productosService";
 import { getImageUrl, onImageError } from "../../services/productosService";
 
 export default function ProductCard({ producto, categoriaNombre }) {

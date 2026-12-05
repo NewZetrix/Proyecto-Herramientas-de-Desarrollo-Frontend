@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Button from "../../components/ui/Button";
-import { getImageUrl } from "../../services/productosService";
+import { getImageUrl, onImageError } from "../../services/productosService";
 import {
   obtenerCarrito,
   cambiarCantidad,
@@ -9,7 +9,7 @@ import {
   vaciarCarrito,
 } from "../../services/carritoService";
 import { obtenerProducto } from "../../services/productosService";
-import { getImageUrl, onImageError } from "../../services/productosService";
+
 
 export default function CarritoPage() {
   const [itemsConProducto, setItemsConProducto] = useState([]);

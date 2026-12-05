@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { listarProductos, eliminarProducto, getImageUrl, onImageError } from "../../services/productosService";
 import { listarCategorias } from "../../services/categoriasService";
-import { getImageUrl, onImageError } from "../../services/productosService";
+
 
 function IconEditar({ className = "h-4 w-4" }) {
   return (
