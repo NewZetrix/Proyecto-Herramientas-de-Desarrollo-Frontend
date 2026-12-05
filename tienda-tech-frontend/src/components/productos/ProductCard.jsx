@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { agregarAlCarrito } from "../../services/carritoService";
-import { getImageUrl } from "../../services/productosService";
+import { getImageUrl, onImageError } from "../../services/productosService";
 
 export default function ProductCard({ producto, categoriaNombre }) {
   const [agregado, setAgregado] = useState(false);
@@ -13,7 +13,7 @@ export default function ProductCard({ producto, categoriaNombre }) {
       <Link to={`/producto/${producto.id}`} className="flex flex-1 flex-col">
         <div className="flex aspect-[4/3] items-center justify-center bg-brand-50">
           {imagenUrl ? (
-            <img src={imagenUrl} alt={producto.nombre} className="h-full w-full object-contain p-4" />
+            <img src={imagenUrl} alt={producto.nombre} onError={onImageError} className="h-full w-full object-contain p-4" />
           ) : (
             <span className="text-xs text-brand-300">Imagen del producto</span>
           )}
