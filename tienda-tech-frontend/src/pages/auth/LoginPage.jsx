@@ -221,6 +221,7 @@ export default function LoginPage() {
             label="Correo electrónico"
             name="correo"
             type="email"
+            autoComplete="email"
             value={form.correo}
             onChange={handleChange}
             error={errores.correo}
@@ -231,6 +232,7 @@ export default function LoginPage() {
             label="Contraseña"
             name="password"
             type="password"
+            autoComplete="current-password"
             value={form.password}
             onChange={handleChange}
             error={errores.password}

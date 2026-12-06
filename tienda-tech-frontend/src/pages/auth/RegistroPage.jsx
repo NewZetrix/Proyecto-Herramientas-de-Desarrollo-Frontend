@@ -31,9 +31,13 @@ export default function RegistroPage() {
   const [enviandoReenvio, setEnviandoReenvio] = useState(false);
   const [mensajeReenvio, setMensajeReenvio] = useState("");
 
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setErrores({ ...errores, [e.target.name]: "" });
+const handleChange = (e) => {
+    const { name, value } = e.target;
+    const nuevoValor =
+      name === "telefono" ? value.replace(/\D/g, "").slice(0, 9) : value;
+
+    setForm({ ...form, [name]: nuevoValor });
+    setErrores({ ...errores, [name]: "" });
   };
 
   const validar = () => {
@@ -46,6 +50,8 @@ export default function RegistroPage() {
     if (form.confirmarPassword !== form.password)
       nuevosErrores.confirmarPassword = "Las contraseñas no coinciden";
     if (!form.telefono.trim()) nuevosErrores.telefono = "Ingresa tu teléfono";
+    else if (!/^\d{9}$/.test(form.telefono.trim()))
+      nuevosErrores.telefono = "El teléfono debe tener exactamente 9 dígitos";
     setErrores(nuevosErrores);
     return Object.keys(nuevosErrores).length === 0;
   };
@@ -231,6 +237,10 @@ export default function RegistroPage() {
           <FormField
             label="Teléfono"
             name="telefono"
+            type="tel"
+            inputMode="numeric"
+            maxLength={9}
+            autoComplete="tel"
             value={form.telefono}
             onChange={handleChange}
             error={errores.telefono}
@@ -241,6 +251,7 @@ export default function RegistroPage() {
             label="Contraseña"
             name="password"
             type="password"
+            autoComplete="new-password"
             value={form.password}
             onChange={handleChange}
             error={errores.password}
@@ -251,6 +262,7 @@ export default function RegistroPage() {
             label="Confirmar contraseña"
             name="confirmarPassword"
             type="password"
+            autoComplete="new-password"
             value={form.confirmarPassword}
             onChange={handleChange}
             error={errores.confirmarPassword}
