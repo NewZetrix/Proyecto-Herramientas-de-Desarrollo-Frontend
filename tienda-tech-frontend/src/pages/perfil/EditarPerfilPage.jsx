@@ -10,7 +10,7 @@ export default function EditarPerfilPage() {
 
   const [form, setForm] = useState({
     nombre: profile?.name || profile?.nombre || "",
-    telefono: profile?.telefono || "",
+    telefono: (profile?.telefono || "").replace(/\D/g, "").slice(0, 9),
     direccion: profile?.direccion || "",
   });
   const [errores, setErrores] = useState({});
@@ -19,13 +19,20 @@ export default function EditarPerfilPage() {
   const [cargando, setCargando] = useState(false);
 
   const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    setErrores({ ...errores, [e.target.name]: "" });
+    const { name, value } = e.target;
+    const nuevoValor =
+      name === "telefono" ? value.replace(/\D/g, "").slice(0, 9) : value;
+
+    setForm({ ...form, [name]: nuevoValor });
+    setErrores({ ...errores, [name]: "" });
   };
 
   const validar = () => {
     const nuevosErrores = {};
     if (!form.nombre.trim()) nuevosErrores.nombre = "El nombre es obligatorio";
+    if (form.telefono.trim() && !/^\d{9}$/.test(form.telefono.trim())) {
+      nuevosErrores.telefono = "El teléfono debe tener exactamente 9 dígitos";
+    }
     setErrores(nuevosErrores);
     return Object.keys(nuevosErrores).length === 0;
   };
@@ -105,10 +112,13 @@ export default function EditarPerfilPage() {
             <FormField
               label="Teléfono"
               name="telefono"
+              type="tel"
+              inputMode="numeric"
+              maxLength={9}
               value={form.telefono}
               onChange={handleChange}
               error={errores.telefono}
-              placeholder="999-888-777"
+              placeholder="999888777"
             />
             <FormField
               label="Dirección"

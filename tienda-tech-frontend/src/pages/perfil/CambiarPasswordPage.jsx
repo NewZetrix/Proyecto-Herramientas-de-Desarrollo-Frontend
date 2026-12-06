@@ -95,6 +95,7 @@ export default function CambiarPasswordPage() {
               label="Contraseña actual"
               name="passwordActual"
               type="password"
+              autoComplete="current-password"
               value={form.passwordActual}
               onChange={handleChange}
               error={errores.passwordActual}
@@ -105,6 +106,7 @@ export default function CambiarPasswordPage() {
               label="Nueva contraseña"
               name="passwordNueva"
               type="password"
+              autoComplete="new-password"
               value={form.passwordNueva}
               onChange={handleChange}
               error={errores.passwordNueva}
@@ -115,6 +117,7 @@ export default function CambiarPasswordPage() {
               label="Confirmar nueva contraseña"
               name="passwordConfirmar"
               type="password"
+              autoComplete="new-password"
               value={form.passwordConfirmar}
               onChange={handleChange}
               error={errores.passwordConfirmar}
