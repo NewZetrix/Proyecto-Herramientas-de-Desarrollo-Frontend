@@ -85,6 +85,32 @@ export const cambiarRolUsuario = async (userId, nuevoRol) => {
   if (error) throw error;
 };
 
+// Edita el perfil (name/nombre, telefono, direccion) de cualquier usuario.
+// Pasar por RPC SECURITY DEFINER admin_update_user_profile: InsForge no expone
+// endpoint admin para editar usuarios y `rol` queda excluido a propósito
+// (los cambios de rol siguen en cambiarRolUsuario).
+export const actualizarUsuario = async (userId, cambios) => {
+  const payload = { ...cambios };
+  if (payload.name && !payload.nombre) payload.nombre = payload.name;
+  if (payload.nombre && !payload.name) payload.name = payload.nombre;
+
+  const { error } = await insforge.database.rpc("admin_update_user_profile", {
+    p_user_id: userId,
+    p_profile: payload,
+  });
+  if (error) throw error;
+};
+
+// Cambia la contraseña de cualquier usuario (sin flujo de email: SMTP está
+// deshabilitado en la instancia self-hosted).
+export const cambiarPasswordUsuario = async (userId, nuevaPassword) => {
+  const { error } = await insforge.database.rpc("admin_set_user_password", {
+    p_user_id: userId,
+    p_password: nuevaPassword,
+  });
+  if (error) throw error;
+};
+
 export const eliminarPedido = async (id) => {
     const { data: pedido, error: fetchError } = await insforge.database
     .from("orders")
@@ -138,6 +164,18 @@ export const obtenerAnaliticas = async () => {
     categorias: categoriasRes.data || [],
     totalUsuarios: usuariosRes.pagination?.total ?? 0,
   };
+};
+
+// Cuenta los pedidos de un usuario. Sirve para bloquear la eliminación antes
+// de llamar al delete: orders.usuario_id tiene ON DELETE RESTRICT y el backend
+// devolvería un error 23503 crudo.
+export const contarPedidosDeUsuario = async (userId) => {
+  const { count, error } = await insforge.database
+    .from("orders")
+    .select("id", { count: "exact", head: true })
+    .eq("usuario_id", userId);
+  if (error) throw error;
+  return count ?? 0;
 };
 
 export const eliminarUsuarios = async (userIds) => {
