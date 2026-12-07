@@ -7,7 +7,7 @@ Tienda en linea de productos tecnologicos construida con React e InsForge.
 Aplicacion SPA para una tienda de tecnología con catálogo de productos, carrito de compras, flujo de checkout, historial de pedidos y panel de administración completo.
 
 ## Pagina
-Link: https://techstore.lobotomi.dpdns.org/ 
+Link: https://proyecto-herramientas-de-desarrollo-pi.vercel.app/ 
 
 ## Cuentas
 
