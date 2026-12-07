@@ -213,14 +213,27 @@ export default function AdminUsuarioModal({ usuario, onClose, onSaved }) {
                 error={errores.telefono}
                 placeholder="999888777"
               />
-              <FormField
-                label="Dirección"
-                name="direccion"
-                value={form.direccion}
-                onChange={handleChange}
-                error={errores.direccion}
-                placeholder="Dirección completa"
-              />
+              <div>
+                <label htmlFor="direccion" className="field-label">
+                  Dirección
+                </label>
+                <textarea
+                  id="direccion"
+                  name="direccion"
+                  value={form.direccion}
+                  onChange={handleChange}
+                  placeholder="Dirección completa"
+                  rows={3}
+                  className={`field-input ${errores.direccion ? "field-input-error" : ""}`}
+                  aria-invalid={Boolean(errores.direccion)}
+                  aria-describedby={errores.direccion ? "direccion-error" : undefined}
+                />
+                {errores.direccion && (
+                  <p id="direccion-error" className="field-error">
+                    {errores.direccion}
+                  </p>
+                )}
+              </div>
 
               <div className="flex justify-end gap-3 pt-2">
                 <Button type="button" variant="ghost" onClick={onClose}>
